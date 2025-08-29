@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Vrais Noobs</title>
+  <meta name="theme-color" content="#0b0b0f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.png" sizes="96x96">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Splash -->
+  <section id="page-splash" class="page visible">
+    <div class="splash-inner">
+      <img src="logo.png" class="logo-splash" alt="logo">
+      <h1>Les Vrais Noobs</h1>
+      <p class="tagline">L'app qui fait de toi le roi de la soirée 👑</p>
+      <div class="pulse"></div>
+    </div>
+  </section>
+
+  <!-- Players -->
+  <section id="page-players" class="page">
+    <header class="topbar">
+      <button class="btn ghost" id="btnBackPlayers" data-goto="page-splash">←</button>
+      <h2>1/4 • Ajoute les joueurs</h2>
+      <button class="btn pill" id="btnTheme">🎨 Thème</button>
+    </header>
+
+    <div class="content">
+      <div class="player-add">
+        <input id="playerName" placeholder="Prénom" maxlength="16" />
+        <select id="playerAvatar">
+          <option>😀</option><option>😎</option><option>🥳</option><option>🤪</option>
+          <option>👑</option><option>🦄</option><option>🔥</option><option>🍸</option>
+          <option>👻</option><option>🦊</option><option>🐼</option><option>🧙‍♂️</option>
+        </select>
+        <button class="btn primary" id="btnAddPlayer">Ajouter</button>
+      </div>
+
+      <ul id="playersList" class="players"></ul>
+
+      <div class="actions">
+        <button class="btn ghost" id="btnClearPlayers">Effacer</button>
+        <button class="btn primary big" id="toModes" disabled>Continuer →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modes (intensité) -->
+  <section id="page-modes" class="page">
+    <header class="topbar">
+      <button class="btn ghost" data-goto="page-players">←</button>
+      <h2>2/4 • Choisis l'intensité</h2>
+      <button class="btn pill" id="btnSound">🔊</button>
+    </header>
+    <div class="content grid3">
+      <button class="card mode" data-mode="soft">
+        <h3>Soft 💫</h3><p>Léger, friendly</p>
+      </button>
+      <button class="card mode" data-mode="hot">
+        <h3>Hot 🔥</h3><p>Ambiance + audacieuse</p>
+      </button>
+      <button class="card mode" data-mode="spicy">
+        <h3>Ultra Spicy 🌶️</h3><p>Âmes sensibles s'abstenir</p>
+      </button>
+    </div>
+    <div class="actions">
+      <button class="btn primary big" id="toMini">Choisir les mini‑jeux →</button>
+    </div>
+  </section>
+
+  <!-- Mini-jeux -->
+  <section id="page-mini" class="page">
+    <header class="topbar">
+      <button class="btn ghost" data-goto="page-modes">←</button>
+      <h2>3/4 • Choisis vos jeux</h2>
+      <button class="btn pill" id="btnTheme2">🎨</button>
+    </header>
+    <div class="content grid2">
+      <button class="card game" data-game="truthdare">
+        <h3>Action ou Vérité 🎭</h3><p>Cartes dynamiques + sips</p>
+      </button>
+      <button class="card game" data-game="purple">
+        <h3>Purple 🃏</h3><p>Rouge / Noir / Purple</p>
+      </button>
+      <button class="card game" data-game="rps">
+        <h3>Pierre‑Feuille‑Ciseaux ✊✋✌️</h3><p>Rapide & fun</p>
+      </button>
+      <button class="card game" data-game="whowould">
+        <h3>Qui pourrait… 🤔</h3><p>Votes + gorgées</p>
+      </button>
+      <button class="card game" data-game="quiz">
+        <h3>Quiz Équipe 🧠</h3><p>Culture G. en teams</p>
+      </button>
+      <button class="card game" data-game="spin">
+        <h3>Bouteille 🍾</h3><p>Spin animé</p>
+      </button>
+    </div>
+    <div class="actions">
+      <button class="btn primary big" id="toGame">Jouer →</button>
+    </div>
+  </section>
+
+  <!-- Game Board (dynamique selon mini‑jeu) -->
+  <section id="page-game" class="page">
+    <header class="topbar">
+      <button class="btn ghost" data-goto="page-mini">←</button>
+      <h2 id="gameTitle">4/4 • Jeu</h2>
+      <div class="score-pill" id="scorePill">🏆 <span id="scoreText">0</span></div>
+    </header>
+
+    <div class="content" id="gameArea">
+      <!-- rendu dynamique -->
+    </div>
+
+    <footer class="bottombar">
+      <button class="btn" id="btnPrev">⟵</button>
+      <button class="btn primary big" id="btnMain">Action</button>
+      <button class="btn" id="btnNext">⟶</button>
+    </footer>
+  </section>
+
+  <canvas id="confetti"></canvas>
+</body>
+</html>
